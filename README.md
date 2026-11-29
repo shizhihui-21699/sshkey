@@ -6,6 +6,18 @@ Generate private and public SSH keys (RSA, DSA, and ECDSA supported) using pure 
 
 Tested / supported on CRuby 2.5+ and JRuby.
 
+## Supported key algorithms
+
+RSA, DSA and ECDSA private keys can be generated and loaded; Ed25519 public keys are
+validated, fingerprinted and sized, but Ed25519 private keys are not read by this gem.
+
+Per-algorithm behavior lives in `SSHKey::Algorithm` objects
+(`SSHKey::Algorithm::RSA`, `DSA`, `ECDSA`, `Ed25519`). Each object owns that algorithm's
+SSH type name, default bit length, public key blob encoding, bit length calculation and
+private key parsing. `SSHKey::Algorithm.for_name("ecdsa")` and
+`SSHKey::Algorithm.for_ssh_type("ssh-rsa")` resolve the objects used for dispatch, so
+adding an algorithm means adding one object rather than editing case statements throughout.
+
 ## Installation
 
     gem install sshkey
